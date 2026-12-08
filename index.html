@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="Dolabım: kişisel gardırop envanteri, günlük kombin önerileri ve dolap analizi sunan tarayıcı tabanlı uygulama.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:title" content="Dolabım — Akıllı Gardırop">
+  <meta property="og:description" content="Kişisel gardırop envanteri, kombin önerileri ve dolap analizi.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23173f35'/%3E%3Cpath d='M20 15l12 5 12-5 9 9-6 8-5-3v22H22V29l-5 3-6-8z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title>Dolabım — Akıllı Gardırop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.7 12 3l9 7.7v9.1a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 19.8z"/><path d="M9 21v-7h6v7"/></symbol>
+    <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 4.5 12 6l4-1.5 4.5 3-2.1 3.5-2.4-1.2V20H8V9.8L5.6 11 3.5 7.5z"/><path d="M10 5.3c.3 1 1 1.7 2 1.7s1.7-.7 2-1.7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.4 4.6L18 9l-4.6 1.4L12 15l-1.4-4.6L6 9l4.6-1.4zM19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h11a4 4 0 0 0 .5-8A6.5 6.5 0 0 0 6 8.2 5 5 0 0 0 7 18Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 9a7 7 0 0 1 11.7-2L20 9M4 15l2.2 2a7 7 0 0 0 11.7-2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h3l1.4-2h7.2L17 7h3v12H4z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-pants" viewBox="0 0 24 24"><path d="M7 3.5h10l.8 17H13l-1-9-1 9H6.2z"/><path d="M8 6h8"/></symbol>
+    <symbol id="i-shoe" viewBox="0 0 24 24"><path d="M4 14.5c2.7.2 4.8-1.1 6.2-4l3.1 2.5c1.8 1.4 4 2.2 6.7 2.2V19H4z"/><path d="M12.5 13.3 11 15m4-1-1 1.7"/></symbol>
+    <symbol id="i-watch" viewBox="0 0 24 24"><path d="M9.5 2.5h5l.8 4.2a6 6 0 0 1 0 10.6l-.8 4.2h-5l-.8-4.2a6 6 0 0 1 0-10.6z"/><circle cx="12" cy="12" r="4.2"/><path d="M12 9.8V12l1.6 1"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <div class="version-badge" aria-label="Prototip sürümü 16">DOLABIM · V16</div>
+    <aside class="sidebar">
+      <button class="brand" data-page="home" aria-label="Ana sayfa">
+        <span class="brand-mark"><svg><use href="#i-shirt"/></svg></span>
+        <span><b>dolabım</b><small>akıllı gardırop</small></span>
+      </button>
+      <nav class="side-nav" aria-label="Ana menü">
+        <button class="nav-item active" data-page="home"><svg><use href="#i-home"/></svg><span>Bugün</span></button>
+        <button class="nav-item" data-page="wardrobe"><svg><use href="#i-shirt"/></svg><span>Gardırobum</span><em>31</em></button>
+        <button class="nav-item" data-page="add"><svg><use href="#i-plus"/></svg><span>Parça ekle</span></button>
+        <button class="nav-item" data-page="outfits"><svg><use href="#i-spark"/></svg><span>Kombinler</span></button>
+        <button class="nav-item" data-page="insights"><svg><use href="#i-chart"/></svg><span>Dolap analizi</span></button>
+      </nav>
+      <div class="sidebar-tip">
+        <span class="tip-icon"><svg><use href="#i-spark"/></svg></span>
+        <b>31 güncel fotoğraf hazır</b>
+        <p>10 klasör sıfırdan tarandı. Pantolon ve ayakkabı dahil tam kombinler oluşturuldu.</p>
+        <button data-page="insights">Analizi gör <svg><use href="#i-arrow"/></svg></button>
+      </div>
+      <button class="profile" data-page="settings">
+        <span class="avatar">AŞ</span>
+        <span><b>Akın Şengöz</b><small>İstanbul</small></span>
+        <svg><use href="#i-settings"/></svg>
+      </button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark"><svg><use href="#i-shirt"/></svg></span><b>dolabım</b></div>
+        <div class="weather-pill"><svg><use href="#i-cloud"/></svg><span id="topWeatherLocation">Bahçeşehir</span><b id="topTemperature">--°</b><small id="topWeatherText">Hava yükleniyor…</small></div>
+        <button class="avatar top-avatar" data-page="settings">AŞ</button>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow" id="todayDate">BUGÜN</p>
+            <h1>Günaydın, Akın.</h1>
+            <p id="dailyWeatherAdvice">Bahçeşehir hava durumu yükleniyor; öneri birazdan güncellenecek.</p>
+          </div>
+          <button class="ghost-btn" id="openQuickAdd"><svg><use href="#i-plus"/></svg> Yeni parça</button>
+        </div>
+
+        <div class="occasion-tabs" role="tablist" aria-label="Kullanım amacı">
+          <button class="occasion active" data-occasion="Business"><b>Business</b><small>Ceket + gömlek</small></button>
+          <button class="occasion" data-occasion="Casual"><b>Casual</b><small>Kazak / polo / hırka</small></button>
+          <button class="occasion" data-occasion="Sportif"><b>Sportif</b><small>Tişört + şort gerekli</small></button>
+        </div>
+        <div class="visual-mode-bar"><div><span class="copilot-dot">✦</span><p><b>Model üzerinde görünüm</b><small>Microsoft Copilot ile üretilen görseller, gerçek parçaların yaklaşık stil temsilidir; birebir aynı olmayabilir.</small></p></div><button class="ghost-btn visual-mode-toggle" id="homeVisualModeToggle" data-visual-mode-toggle><svg><use href="#i-shirt"/></svg><span>Orijinal parçaları göster</span></button></div>
+
+        <div class="hero-grid">
+          <article class="outfit-card">
+            <div class="outfit-image-wrap">
+              <div id="heroVisual" class="outfit-visual-host" aria-label="Güncel gardıroptan tam iş kombini"></div>
+              <span class="ai-badge"><svg><use href="#i-spark"/></svg> SANA ÖZEL</span>
+              <span class="match-badge"><b id="matchScore">94%</b><small>uyum</small></span>
+            </div>
+            <div class="outfit-content">
+              <div>
+                 <p class="eyebrow coral">BUGÜNÜN ÖNERİSİ · <span id="occasionLabel">BUSINESS</span></p>
+                 <h2 id="outfitTitle">Ofiste dengeli görünüm</h2>
+                 <p id="outfitDesc">Beyaz gömlek, gri blazer, krem chino, taba sneaker, kahverengi kemer ve mavi Tsuyosa saat.</p>
+                 <div class="four-part-status clothing-only-status" id="outfitParts"><span class="present"><svg><use href="#i-shirt"/></svg>Üst</span><span class="present"><svg><use href="#i-pants"/></svg>Alt</span></div>
+              </div>
+              <div class="why-box"><span>✦</span><p><b>Neden bu kombin?</b> <span id="outfitWhy">Güncel klasördeki üst, alt, ayakkabı ve aksesuar parçaları renk ve tarz uyumuyla eşleştirildi.</span></p></div>
+              <div class="outfit-actions">
+                <button class="primary-btn" id="wearBtn"><svg><use href="#i-check"/></svg><span>Bugün bunu giy</span></button>
+                <button class="ghost-btn refresh-action" id="refreshBtn" aria-label="Başka kombin göster"><svg><use href="#i-refresh"/></svg><span>Başka</span></button>
+                <button class="icon-btn heart-btn" id="likeBtn" aria-label="Favoriye ekle"><svg><use href="#i-heart"/></svg></button>
+              </div>
+            </div>
+          </article>
+
+          <aside class="right-rail">
+            <article class="mini-card forecast-card">
+              <div class="card-heading"><div><p class="eyebrow" id="weatherLocationDate">BAHÇEŞEHİR · BUGÜN</p><h3 id="weatherHeadline">Hava yükleniyor</h3></div><span class="weather-big" id="weatherTemperature">--°</span></div>
+              <div class="weather-line" id="hourlyWeather"><span>--:--<br><b>--°</b></span><span>--:--<br><b>--°</b></span><span>--:--<br><b>--°</b></span><span>--:--<br><b>--°</b></span></div>
+              <div class="weather-note"><svg><use href="#i-cloud"/></svg><span id="weatherDetails">Yağış ve rüzgâr bilgisi yükleniyor</span></div>
+            </article>
+
+            <article class="mini-card gap-card">
+              <span class="pill">GÜNCEL ENVANTER</span>
+              <div class="gap-visual"><div class="sneaker-shape"><svg><use href="#i-check"/></svg></div><span>4/4<br><small>temel tür</small></span></div>
+              <h3>Tam kombinler açıldı</h3>
+              <p>Üst, pantolon, ayakkabı ve aksesuar kategorilerinin tamamı güncel klasörde mevcut.</p>
+              <button data-page="insights">Neden önerildi? <svg><use href="#i-arrow"/></svg></button>
+            </article>
+          </aside>
+        </div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">HIZLI ERİŞİM</p><h2>Gardırobundan parçalar</h2></div>
+          <button class="text-btn" data-page="wardrobe">Tümünü gör <svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="item-strip" id="homeItemStrip"></div>
+      </section>
+
+      <section class="page" id="page-wardrobe">
+         <div class="page-title-row"><div><p class="eyebrow">31 PARÇA · 10 ALT KLASÖR</p><h1>Gardırobum</h1><p>OneDrive / Downloads / Mango / Gardrop klasörünün güncel içeriğiyle sıfırdan oluşturuldu.</p></div><button class="primary-btn" id="wardrobeAdd"><svg><use href="#i-plus"/></svg> Parça ekle</button></div>
+        <div class="source-banner"><b>Orijinal görseller:</b> 31 dosya OneDrive klasöründeki haliyle, kırpılmadan, arka planı değiştirilmeden ve yeniden kaydedilmeden kullanılıyor.</div>
+        <article class="database-toolbar"><span class="database-icon"><svg><use href="#i-database"/></svg></span><div><p class="eyebrow">GARDIROP VERİTABANI</p><h2>Marka, model ve tüm özellikler tek tabloda</h2><p>Düzenlediğin bilgiler tarayıcıda saklanır ve Excel'e güncel haliyle aktarılır.</p></div><button class="primary-btn" id="downloadDatabase"><svg><use href="#i-download"/></svg> Excel veritabanını indir</button></article>
+        <div class="folder-browser" id="folderBrowser">
+          <button class="folder-tile active" data-filter="Tümü"><span class="folder-icon"><svg><use href="#i-folder"/></svg></span><span><b>Tüm gardırop</b><small>31 parça</small></span></button>
+          <button class="folder-tile" data-filter="Aksesuar"><span class="folder-icon"><svg><use href="#i-folder"/></svg></span><span><b>Aksesuar</b><small>2 parça</small></span></button>
+          <button class="folder-tile" data-filter="Ayakkabı"><span class="folder-icon"><svg><use href="#i-folder"/></svg></span><span><b>Ayakkabı</b><small>9 parça</small></span></button>
+          <button class="folder-tile" data-filter="Ceket"><span class="folder-icon"><svg><use href="#i-folder"/></svg></span><span><b>Ceket</b><small>1 parça</small></span></button>
+          <button class="folder-tile" data-filter="Gömlek"><span class="folder-icon"><svg><use href="#i-folder"/></svg></span><span><b>Gömlek</b><small>3 parça</small></span></button>
+          <button class="folder-tile" data-filter="Hırka"><span class="folder-icon"><svg><use href="#i-folder"/></svg></span><span><b>Hırka</b><small>2 parça</small></span></button>
+          <button class="folder-tile" data-filter="Kazak"><span class="folder-icon"><svg><use href="#i-folder"/></svg></span><span><b>Kazak</b><small>6 parça</small></span></button>
+          <button class="folder-tile" data-filter="Mont"><span class="folder-icon"><svg><use href="#i-folder"/></svg></span><span><b>Mont</b><small>1 parça</small></span></button>
+          <button class="folder-tile" data-filter="Pantolon"><span class="folder-icon"><svg><use href="#i-folder"/></svg></span><span><b>Pantolon</b><small>4 parça</small></span></button>
+          <button class="folder-tile" data-filter="Polo Tshirt"><span class="folder-icon"><svg><use href="#i-folder"/></svg></span><span><b>Polo Tshirt</b><small>2 parça</small></span></button>
+          <button class="folder-tile" data-filter="Saat"><span class="folder-icon"><svg><use href="#i-folder"/></svg></span><span><b>Saat</b><small>1 parça</small></span></button>
+        </div>
+        <div class="toolbar">
+          <label class="search-box"><svg><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="Gardıropta ara"></label>
+          <div class="filter-tabs" id="filterTabs">
+            <button class="active" data-filter="Tümü">Tümü <span>31</span></button>
+            <button data-filter="Aksesuar">Aksesuar</button>
+            <button data-filter="Ayakkabı">Ayakkabı</button>
+            <button data-filter="Ceket">Ceket</button>
+            <button data-filter="Gömlek">Gömlek</button>
+            <button data-filter="Hırka">Hırka</button>
+            <button data-filter="Kazak">Kazak</button>
+            <button data-filter="Mont">Mont</button>
+            <button data-filter="Pantolon">Pantolon</button>
+            <button data-filter="Polo Tshirt">Polo Tshirt</button>
+            <button data-filter="Saat">Saat</button>
+          </div>
+        </div>
+        <div class="wardrobe-grid" id="wardrobeGrid"></div>
+        <div class="empty-wardrobe" id="emptyWardrobe" hidden><b>Bu klasörde henüz parça yok</b>Fotoğraf eklediğinde burada görünecek.</div>
+      </section>
+
+      <section class="page" id="page-add">
+        <div class="page-title-row"><div><p class="eyebrow">GARDIROBUNU BÜYÜT</p><h1>Yeni parça ekle</h1><p>Klasörünü seç veya tek bir fotoğraf yükle.</p></div></div>
+        <div class="add-layout">
+          <article class="upload-card main-upload" id="folderDrop">
+            <span class="upload-icon"><svg><use href="#i-folder"/></svg></span>
+            <h2>Gardırop klasörünü içeri aktar</h2>
+            <p>Ana <b>Gardrop</b> klasörünü seç. Fotoğrafları alt klasör adlarına göre otomatik olarak ayırırız.</p>
+            <button class="primary-btn" id="chooseFolder">Klasör seç</button>
+            <input type="file" id="folderInput" webkitdirectory multiple hidden>
+            <small>JPG, PNG, WEBP veya AVIF · En fazla 300 fotoğraf</small>
+          </article>
+          <div class="upload-options">
+            <article class="folder-template-card">
+              <div class="folder-template-title"><span class="mini-folder"><svg><use href="#i-folder"/></svg></span><div><p class="eyebrow">ÖNERİLEN KLASÖR YAPISI</p><h3>Gardrop/</h3></div></div>
+              <ul>
+                <li><span>└─</span> Aksesuar</li><li><span>└─</span> Ayakkabı</li><li><span>└─</span> Ceket</li><li><span>└─</span> Gömlek</li><li><span>└─</span> Hırka</li><li><span>└─</span> Kazak</li><li><span>└─</span> Mont</li><li><span>└─</span> Pantolon</li><li><span>└─</span> Polo Tshirt</li><li><span>└─</span> Saat</li>
+              </ul>
+              <p>OneDrive'daki güncel 10 alt klasörün tamamı desteklenir ve kategori adı olarak korunur.</p>
+            </article>
+            <article class="upload-card small-upload" id="choosePhoto"><span class="upload-icon coral-bg"><svg><use href="#i-camera"/></svg></span><div><h3>Fotoğraf yükle</h3><p>Bilgisayarından tek parça seç.</p></div><svg class="chev"><use href="#i-arrow"/></svg></article>
+            <input type="file" id="photoInput" accept="image/*" hidden>
+          </div>
+        </div>
+        <article class="upload-summary" id="uploadSummary" hidden>
+          <div class="summary-head"><div><p class="eyebrow">KLASÖR OKUNDU</p><h2 id="summaryTitle">Fotoğraflar bulundu</h2></div><span class="summary-check"><svg><use href="#i-check"/></svg></span></div>
+          <div class="summary-folders" id="summaryFolders"></div>
+          <p id="summaryNote"></p>
+        </article>
+        <article class="how-card">
+          <div><p class="eyebrow">DAHA İYİ SONUÇLAR İÇİN</p><h2>Fotoğraf çekim rehberi</h2></div>
+          <div class="how-steps"><span><b>01</b><i>Tek parça</i><small>Her karede yalnızca bir kıyafet olsun.</small></span><span><b>02</b><i>Düz zemin</i><small>Açık renk, sade bir arka plan seç.</small></span><span><b>03</b><i>Doğal ışık</i><small>Rengi doğru gösterecek yumuşak ışık kullan.</small></span></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-outfits">
+        <div class="page-title-row"><div><p class="eyebrow">SANA ÖZEL SEÇKİLER</p><h1>Kombinler</h1><p>Gardırobundaki parçalarla oluşturulmuş kombinler.</p></div><button class="primary-btn" id="generateOutfit"><svg><use href="#i-spark"/></svg> Yeni kombin üret</button></div>
+        <div class="source-banner"><b>62 benzersiz kombin:</b> Ayakkabı, kemer ve saat kombin motorundan çıkarıldı. Geçerli 6 Business ve 56 Casual kombinin tamamı Microsoft Copilot ile model üzerinde üretildi.</div>
+        <article class="ai-explainer">
+          <span class="ai-explainer-icon"><svg><use href="#i-spark"/></svg></span>
+          <div><p class="eyebrow">YAPAY ZEKÂ KOMBİN MOTORU</p><h2>Dolabındaki gerçek parçalarla çalışır</h2><p>Amacını, hava durumunu ve stil tercihlerini değerlendirir; renk ve kullanım uyumu en yüksek parçaları seçer.</p></div>
+          <button id="generateOutfitSecondary">Kombin üret <svg><use href="#i-arrow"/></svg></button>
+        </article>
+        <div class="outfit-library-tabs" role="tablist" aria-label="Kombin arşivi">
+          <button class="active" data-outfit-tab="all" aria-selected="true"><svg><use href="#i-spark"/></svg><span><b>Tüm kombinler</b><small id="allOutfitCount">62 kombin</small></span></button>
+          <button data-outfit-tab="favorites" aria-selected="false"><svg><use href="#i-heart"/></svg><span><b>Favorilerim</b><small id="favoriteCount">2 kombin</small></span></button>
+          <button data-outfit-tab="history" aria-selected="false"><svg><use href="#i-chart"/></svg><span><b>Giyim geçmişim</b><small id="historyCount">4 kayıt</small></span></button>
+        </div>
+        <div class="combo-style-filters" id="comboStyleFilters"><button class="active" data-combo-style="Tümü">Tümü</button><button data-combo-style="Business">Business</button><button data-combo-style="Casual">Casual</button><button data-combo-style="Sportif">Sportif</button></div>
+        <div class="library-visual-toggle"><button class="ghost-btn visual-mode-toggle" id="libraryVisualModeToggle" data-visual-mode-toggle><svg><use href="#i-shirt"/></svg><span>Orijinal parçaları göster</span></button><small>Listelenen 62 kombin model üzerinde hazırdır; geçiş ile kaynak üst ve pantolon fotoğrafları görülebilir.</small></div>
+        <div class="outfit-library-summary" id="outfitLibrarySummary"></div>
+        <div class="outfit-library-grid" id="outfitLibraryGrid"></div>
+      </section>
+
+      <section class="page" id="page-insights">
+        <div class="page-title-row"><div><p class="eyebrow">DOLABININ ÖZETİ</p><h1>Dolap analizi</h1><p>Parçalarının ne kadar çalıştığını ve hangi eksiklerin fark yaratacağını gör.</p></div></div>
+        <div class="score-grid">
+          <article class="score-card main-score"><div class="score-ring"><b>94</b><small>/100</small></div><div><span class="pill">TAM KAPSAM</span><h2>Dört temel türün tamamı mevcut</h2><p>31 güncel fotoğrafla üst, pantolon, ayakkabı ve aksesuar içeren tam kombinler oluşturulabiliyor.</p></div></article>
+          <article class="metric-card"><span>KOMBİN POTANSİYELİ</span><b>216+</b><small>renk ve tarz uyumlu aday</small><div class="bar"><i style="width:94%"></i></div></article>
+          <article class="metric-card"><span>KATEGORİ KAPSAMI</span><b>10</b><small>mevcut klasör</small><div class="bar coralbar"><i style="width:100%"></i></div></article>
+        </div>
+        <div class="insight-grid">
+          <article class="recommend-list"><div class="section-heading compact"><div><p class="eyebrow">MEVCUT DOLABININ YILDIZLARI</p><h2>En çok katkı sağlayanlar</h2></div></div>
+            <div class="recommend-row"><span class="rec-rank">1</span><span class="recommend-thumb product-frame tiny" data-product-id="aya5"><img loading="lazy" decoding="async" src="assets/Ayakkabı__K100226-047_CF.jpg" alt="Beyaz sneaker"></span><div><h3>Beyaz sneaker</h3><p>Açık jean, krem chino ve polo tişörtlerle geniş casual eşleşme</p></div><b>Yüksek</b></div>
+            <div class="recommend-row"><span class="rec-rank">2</span><span class="recommend-thumb product-frame tiny" data-product-id="pan2"><img loading="lazy" decoding="async" src="assets/Pantolon__Dockers Krem.png" alt="Krem chino pantolon"></span><div><h3>Krem chino pantolon</h3><p>Gömlek, kazak ve blazerlarla işten hafta sonuna geçiş</p></div><b>Yüksek</b></div>
+            <div class="recommend-row"><span class="rec-rank">3</span><span class="recommend-thumb product-frame tiny" data-product-id="cek1"><img loading="lazy" decoding="async" src="assets/Ceket__27091221-92-900.webp" alt="Gri blazer"></span><div><h3>Gri blazer</h3><p>Üst giyim, chino ve jeanlerle çok yönlü smart casual kullanım</p></div><b>Yüksek</b></div>
+          </article>
+          <article class="color-card"><p class="eyebrow">RENK DENGESİ</p><h2>Güncel fotoğraflarındaki palet</h2><div class="palette"><span style="--c:#617064;--w:29%"></span><span style="--c:#ded9cf;--w:24%"></span><span style="--c:#264450;--w:24%"></span><span style="--c:#8b7963;--w:15%"></span><span style="--c:#832f35;--w:8%"></span></div><ul><li><i style="background:#617064"></i>Haki/yeşil <b>29%</b></li><li><i style="background:#ded9cf"></i>Taş/beyaz <b>24%</b></li><li><i style="background:#264450"></i>Mavi/lacivert <b>24%</b></li><li><i style="background:#8b7963"></i>Toprak <b>15%</b></li></ul><p class="palette-note">Yeni pantolon ve ayakkabılar paleti tamamladı; bordo kazak akşam kombinlerine vurgu ekliyor.</p></article>
+        </div>
+        <div class="category-recommendations">
+          <div class="section-heading"><div><p class="eyebrow">GÜNCEL KATEGORİ ANALİZİ</p><h2>31 parçanın güçlü eşleşmeleri</h2><p>Aşağıdaki sıralamalar yalnızca yeniden taranan OneDrive Gardrop klasörüne dayanır.</p></div></div>
+          <div class="recommend-category-grid">
+            <article class="recommend-category"><header><span>👔</span><div><p class="eyebrow">GÖMLEK · 3 PARÇA</p><h3>İş ve smart casual temeli</h3></div></header><ol><li><b>Beyaz gömlek</b><span>Blazer ve iki hırkayla güçlü eşleşme</span><em>1</em></li><li><b>Haki gömlek</b><span>Taş ve toprak tonlu katmanlarla uyumlu</span><em>2</em></li><li><b>Yeşil gömlek</b><span>Petrol ve gri tonlarla tonal kullanım</span><em>3</em></li></ol><p><strong>Kaynak:</strong> Gömlek klasöründeki üç kendi fotoğrafın.</p></article>
+            <article class="recommend-category"><header><span>👟</span><div><p class="eyebrow">AYAKKABI · 9 PARÇA</p><h3>Yeni en geniş kategori</h3></div></header><ol><li><b>Beyaz sneaker</b><span>Denim ve açık tonlarla en geniş kullanım</span><em>1</em></li><li><b>Taba deri sneaker</b><span>İş ve smart casual kombinler</span><em>2</em></li><li><b>Haki outdoor sneaker</b><span>Spor ve hafta sonu setleri</span><em>3</em></li></ol><p><strong>Kaynak:</strong> Yeni Ayakkabı klasöründeki 9 fotoğraf.</p></article>
+            <article class="recommend-category"><header><span>👖</span><div><p class="eyebrow">PANTOLON · 4 PARÇA</p><h3>Tüm temel türleri tamamladı</h3></div></header><ol><li><b>Krem chino</b><span>İş ve açık renk kombinler</span><em>1</em></li><li><b>Koyu jean</b><span>Akşam ve smart casual görünüm</span><em>2</em></li><li><b>Açık jean</b><span>Casual ve sportif görünüm</span><em>3</em></li></ol><p><strong>Kaynak:</strong> Yeni Pantolon klasöründeki 4 fotoğraf.</p></article>
+            <article class="recommend-category"><header><span>⌚</span><div><p class="eyebrow">AKSESUAR / SAAT · 3 PARÇA</p><h3>Kemer rengine göre bütünlük</h3></div></header><ol><li><b>Citizen Tsuyosa</b><span>Dört kullanım amacında kullanılabilir</span><em>1</em></li><li><b>Kahverengi kemer</b><span>Taba ve kahverengi ayakkabılarla uyum</span><em>2</em></li><li><b>Siyah kemer</b><span>Siyah ve gri ayakkabılarla uyum</span><em>3</em></li></ol><p><strong>Kaynak:</strong> Güncel Aksesuar ve Saat klasörleri.</p></article>
+          </div>
+        </div>
+        <article class="inventory-diff-card">
+          <div><p class="eyebrow">V11 → V12 ENVANTER FARKI</p><h2>Klasör sıfırdan yenilendi</h2><p>Önceki 16 dosyalık envanter temizlendi; güncel 31 dosya yeniden işlendi.</p></div>
+          <div class="diff-metrics"><span><b>+16</b><small>eklenen dosya</small></span><span><b>−1</b><small>çıkarılan dosya</small></span><span><b>15</b><small>değişmeyen</small></span><span><b>+15</b><small>net değişim</small></span></div>
+          <details><summary>Dosya farkını göster</summary><div class="diff-details"><p><b>Yeni klasörler:</b> Ayakkabı (9), Pantolon (4)</p><p><b>Diğer eklemeler:</b> Aksesuar +2 yeni kemer, Kazak +1 Beymen kazak</p><p><b>Çıkarılan:</b> Aksesuar/27031248-CU-900.avif</p></div></details>
+        </article>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-title-row"><div><p class="eyebrow">KİŞİSELLEŞTİR</p><h1>Profil ve tercihler</h1><p>Önerilerin sana daha iyi uyması için tercihlerini düzenle.</p></div></div>
+        <div class="settings-grid">
+          <article class="settings-card"><h2>Profil</h2><label>Ad<input value="Akın Şengöz"></label><label>Konum<input value="Bahçeşehir, İstanbul"></label><label>Hafta içi tarzı<select><option>Smart casual</option><option>Günlük</option><option>Klasik</option></select></label></article>
+          <article class="settings-card"><h2>Stil tercihleri</h2><p>Sevdiğin stiller</p><div class="choice-chips"><button class="selected">Smart casual</button><button class="selected">Minimal</button><button>Sportif</button><button>Klasik</button></div><p>Kaçındığın renkler</p><div class="choice-chips"><button>Parlak kırmızı</button><button>Neon</button><button>Mor</button></div><button class="primary-btn save-settings">Tercihleri kaydet</button></article>
+          <article class="settings-card preference-summary-card"><h2>Kombin hafızası</h2><div class="preference-metrics"><span><b id="settingsFavoriteCount">2</b><small>Favori kombin</small></span><span><b id="settingsHistoryCount">4</b><small>Giyim kaydı</small></span></div><p>Yapay zekâ favorilerini, giyim geçmişini ve hava tercihlerini bir arada değerlendirir.</p><button class="ghost-btn" data-page="outfits"><svg><use href="#i-heart"/></svg> Kombin arşivini aç</button></article>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Mobil menü">
+      <button class="active" data-page="home"><svg><use href="#i-home"/></svg><span>Bugün</span></button>
+      <button data-page="wardrobe"><svg><use href="#i-shirt"/></svg><span>Dolabım</span></button>
+      <button class="bottom-add" data-page="add"><svg><use href="#i-plus"/></svg><span>Ekle</span></button>
+      <button data-page="outfits"><svg><use href="#i-spark"/></svg><span>Kombin</span></button>
+      <button data-page="insights"><svg><use href="#i-chart"/></svg><span>Analiz</span></button>
+    </nav>
+  </div>
+
+  <dialog id="quickAddModal">
+    <button class="modal-close" aria-label="Kapat"><svg><use href="#i-close"/></svg></button>
+    <span class="upload-icon"><svg><use href="#i-plus"/></svg></span>
+    <p class="eyebrow">YENİ PARÇA</p>
+    <h2>Nasıl eklemek istersin?</h2>
+    <p>Bir fotoğraf seçebilir veya klasör yapını içeri aktarabilirsin.</p>
+    <div class="modal-options"><button data-modal-action="photo"><svg><use href="#i-camera"/></svg><span><b>Fotoğraf seç</b><small>Tek bir kıyafet ekle</small></span></button><button data-modal-action="folder"><svg><use href="#i-folder"/></svg><span><b>Klasör seç</b><small>Birden çok parça aktar</small></span></button></div>
+  </dialog>
+  <dialog id="aiOutfitModal" class="ai-modal">
+    <button class="modal-close ai-modal-close" aria-label="Kapat"><svg><use href="#i-close"/></svg></button>
+    <div class="ai-modal-head">
+      <span class="ai-orb"><svg><use href="#i-spark"/></svg></span>
+      <div><p class="eyebrow">YAPAY ZEKÂ KOMBİN ASİSTANI</p><h2>Bugün nasıl görünmek istiyorsun?</h2><p>Birkaç tercih seç; yapay zekâ dolabındaki parçalar arasından en uyumlu kombini hazırlasın.</p></div>
+    </div>
+    <form id="aiOutfitForm">
+      <fieldset>
+        <legend>1. Stil</legend>
+        <div class="ai-choice-row" data-choice-group="occasion">
+          <button type="button" class="selected" data-value="Business">Business</button><button type="button" data-value="Casual">Casual</button><button type="button" data-value="Sportif">Sportif</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>2. Renk yaklaşımı</legend>
+        <div class="ai-choice-row" data-choice-group="style">
+          <button type="button" class="selected" data-value="Dengeli">Dengeli</button><button type="button" data-value="Ton sür ton">Ton sür ton</button><button type="button" data-value="Kontrast">Kontrast</button>
+        </div>
+      </fieldset>
+      <div class="ai-context-grid">
+        <label class="ai-context-card"><span><svg><use href="#i-cloud"/></svg><b>Havayı hesaba kat</b><small id="aiWeatherSummary">İstanbul hava durumu yükleniyor</small></span><input id="useWeather" type="checkbox" checked><i></i></label>
+        <label class="ai-context-card"><span><svg><use href="#i-refresh"/></svg><b>Son giyilenleri tekrarlama</b><small>Son 7 günlük geçmiş</small></span><input id="avoidRecent" type="checkbox" checked><i></i></label>
+      </div>
+      <button class="primary-btn ai-generate-btn" type="submit"><svg><use href="#i-spark"/></svg> Yapay zekâ ile kombin üret</button>
+    </form>
+    <div class="ai-processing" id="aiProcessing" hidden>
+      <div class="ai-loader"><span></span><svg><use href="#i-spark"/></svg></div>
+      <h3>Kombinin hazırlanıyor…</h3>
+      <ul><li class="active"><svg><use href="#i-check"/></svg> Gardıroptaki 31 güncel fotoğraf taranıyor</li><li><svg><use href="#i-check"/></svg> Renk ve stil uyumu hesaplanıyor</li><li><svg><use href="#i-check"/></svg> Hava ve kullanım amacı değerlendiriliyor</li></ul>
+    </div>
+    <div class="ai-result" id="aiResult" hidden>
+      <div class="ai-result-visual four-slot-result"><div class="ai-upper-slot"><img id="aiUpperImage" src="assets/Gömlek__27024424-01-900.avif" alt="Önerilen üst kıyafet"></div><div class="ai-bottom-slot"><img id="aiBottomImage" src="assets/Pantolon__Dockers Krem.png" alt="Önerilen pantolon"></div><div class="ai-shoe-slot"><img id="aiShoeImage" src="assets/Ayakkabı__K100226-153_CF.jpg" alt="Önerilen ayakkabı"></div><div class="ai-accessory-slot"><img id="aiBeltImage" src="assets/Aksesuar__Kahverengi Kemer.png" alt="Kemer"><img id="aiWatchImage" src="assets/Saat__Tsuyosa.jpeg" alt="Saat"></div><span><b>96%</b><small>uyum</small></span></div>
+      <div class="ai-result-copy"><p class="eyebrow">YAPAY ZEKÂ ÖNERİSİ</p><h2 id="aiResultTitle">Güncel gardıropla tam kombin</h2><p id="aiResultReason">Renk, tarz ve Bahçeşehir hava durumu; üst, pantolon, ayakkabı ve aksesuar birlikte değerlendirilerek puanlanır.</p><div class="ai-result-tags"><span id="aiOccasionTag">İş</span><span id="aiStyleTag">Smart casual</span><span id="aiWeatherTag">İstanbul havasına uygun</span></div><div class="ai-result-actions"><button class="primary-btn" type="button" id="saveAiOutfit"><svg><use href="#i-heart"/></svg> Kombini kaydet</button><button class="ghost-btn" type="button" id="retryAiOutfit"><svg><use href="#i-refresh"/></svg> Yeniden üret</button></div></div>
+    </div>
+    <p class="prototype-note">Prototip gösterimi: Bu sürüm kombin üretme akışını simüle eder. Gerçek sürümde seçim, sunucudaki yapay zekâ ve gardırop veritabanıyla yapılacaktır.</p>
+  </dialog>
+  <dialog id="garmentModal" class="garment-modal">
+    <button class="modal-close garment-modal-close" aria-label="Kapat"><svg><use href="#i-close"/></svg></button>
+    <div class="garment-modal-layout">
+      <div class="garment-photo-panel">
+        <img id="garmentPreview" src="assets/Gömlek__27024424-01-900.avif" alt="Kendi beyaz gömlek fotoğrafın">
+        <span class="classification-status" id="classificationStatus"><svg><use href="#i-spark"/></svg> YAPAY ZEKÂ SINIFLANDIRDI</span>
+      </div>
+      <form id="garmentForm">
+        <p class="eyebrow" id="garmentModalEyebrow">KIYAFET DETAYI</p>
+        <h2 id="garmentModalTitle">Kıyafeti düzenle</h2>
+        <p class="form-intro" id="garmentAnalysisText">Kategori, renk ve kullanım stilleri fotoğraftan otomatik çıkarıldı. İstersen düzeltebilirsin.</p>
+        <input type="hidden" id="garmentId">
+        <label>Parça adı<input id="garmentName" required></label>
+        <div class="form-two-col">
+          <label>Alt klasör<select id="garmentCategory"><option>Aksesuar</option><option>Ayakkabı</option><option>Ceket</option><option>Gömlek</option><option>Hırka</option><option>Kazak</option><option>Mont</option><option>Pantolon</option><option>Polo Tshirt</option><option>Saat</option></select></label>
+          <label>Ana renk<input id="garmentColor" required></label>
+        </div>
+        <div class="form-two-col brand-model-fields">
+          <label>Marka<input id="garmentBrand" placeholder="Örn. Mango"></label>
+          <label>Model<input id="garmentModel" placeholder="Örn. 27091221-92"></label>
+        </div>
+        <fieldset class="style-fieldset"><legend>Yapay zekânın bulduğu kullanım stilleri</legend><div class="garment-style-options" id="garmentStyleOptions"><button type="button" data-style="İş">İş</button><button type="button" data-style="Smart casual">Smart casual</button><button type="button" data-style="Casual">Casual</button><button type="button" data-style="Sportif">Sportif</button><button type="button" data-style="Akşam">Akşam</button><button type="button" data-style="Hafta sonu">Hafta sonu</button></div></fieldset>
+        <div class="ai-detected-row"><span><b>Mevsim</b><small id="garmentSeason">İlkbahar · Sonbahar</small></span><span><b>Desen</b><small id="garmentPattern">Düz</small></span><span><b>Güven</b><small id="garmentConfidence">%94</small></span></div>
+        <div class="garment-form-actions"><button type="button" class="danger-btn" id="deleteGarment"><svg><use href="#i-close"/></svg> Kıyafeti sil</button><button type="submit" class="primary-btn"><svg><use href="#i-check"/></svg> Değişiklikleri kaydet</button></div>
+      </form>
+    </div>
+    <div class="garment-analyzing" id="garmentAnalyzing" hidden><div class="ai-loader"><span></span><svg><use href="#i-spark"/></svg></div><h3>Fotoğraf analiz ediliyor…</h3><p>Kategori, renk, desen, mevsim ve kullanım stili belirleniyor.</p></div>
+  </dialog>
+  <div class="toast" id="toast"><svg><use href="#i-check"/></svg><span>Kaydedildi</span></div>
+  <script src="app.js"></script>
+</body>
+</html>
